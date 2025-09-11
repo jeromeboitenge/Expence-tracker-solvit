@@ -1,0 +1,208 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f7fb;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 10px;
+}
+
+.container {
+  width: 100%;
+  max-width: 700px;
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+header h1 {
+  text-align: center;
+  font-size: 1.5rem;
+  color: #333;
+}
+
+/* Form */
+.form-section form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+label {
+  font-weight: bold;
+  color: #444;
+  font-size: 0.9rem;
+}
+
+input, select {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  width: 100%;
+}
+
+button {
+  padding: 12px;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+button:hover {
+  background: #0056b3;
+}
+
+/* Expense List */
+.list-section h2 {
+  margin-bottom: 10px;
+  color: #333;
+  font-size: 1.2rem;
+}
+
+#expense-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#expense-list li {
+  background: #f9f9f9;
+  padding: 12px;
+  border-radius: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  word-break: break-word;
+}
+
+#expense-list li span.amount {
+  font-weight: bold;
+}
+
+#expense-list li.income span.amount {
+  color: green;
+}
+
+#expense-list li.expense span.amount {
+  color: red;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.actions button {
+  padding: 5px 10px;
+  font-size: 0.85rem;
+  border-radius: 4px;
+}
+
+.actions .edit {
+  background: orange;
+}
+
+.actions .delete {
+  background: red;
+}
+
+.total-section {
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.total-section span {
+  font-weight: bold;
+}
+
+/* Filters */
+.filter-section {
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+#reset-filter {
+  padding: 10px;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 5px;
+  transition: background 0.3s;
+}
+
+#reset-filter:hover {
+  background: #0056b3;
+}
+
+/* Responsive: align form & filters horizontally on tablets/desktops */
+@media (min-width: 600px) {
+  .form-group {
+    flex-direction: row;
+    align-items: center;
+  }
+  label {
+    min-width: 120px;
+    text-align: right;
+    margin-right: 10px;
+  }
+  input, select {
+    flex: 1;
+  }
+
+  .filter-section {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 15px;
+  }
+  .filter-group {
+    flex-direction: column;
+    min-width: 120px;
+  }
+  #reset-filter {
+    margin-top: 0;
+  }
+}
