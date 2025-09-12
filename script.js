@@ -6,12 +6,17 @@ const totalBalance = document.getElementById("total-balance");
 const totalIncome = document.getElementById("total-income");
 const totalExpense = document.getElementById("total-expense");
 
-// Filters
+
 const filterType = document.getElementById("filter-type");
 const filterDate = document.getElementById("filter-date");
 const resetFilterBtn = document.getElementById("reset-filter");
 
-// Render function
+
+const dateInput = document.getElementById("date");
+const today = new Date().toISOString().split("T")[0];
+dateInput.setAttribute("max", today);
+
+
 function renderTransactions(data = transactions) {
   list.innerHTML = "";
 
@@ -46,7 +51,7 @@ function renderTransactions(data = transactions) {
   localStorage.setItem("transactions", JSON.stringify(transactions));
 }
 
-// Add transaction
+
 form.addEventListener("submit", e => {
   e.preventDefault();
 
@@ -57,6 +62,11 @@ form.addEventListener("submit", e => {
 
   if (!description || isNaN(amount) || !date) {
     alert("Please fill all fields correctly!");
+    return;
+  }
+
+  if (date > today) {
+    alert("You cannot select a future date!");
     return;
   }
 
@@ -77,22 +87,21 @@ function editTransaction(index) {
   applyFilters();
 }
 
-// Delete transaction
 function deleteTransaction(index) {
   transactions.splice(index, 1);
   applyFilters();
 }
 
-// Apply filters automatically
+
 function applyFilters() {
   let filtered = [...transactions];
 
-  // Filter by type
+
   if (filterType.value !== "all") {
     filtered = filtered.filter(tr => tr.type === filterType.value);
   }
 
-  // Filter by exact date
+
   if (filterDate.value) {
     filtered = filtered.filter(tr => tr.date === filterDate.value);
   }
@@ -100,16 +109,14 @@ function applyFilters() {
   renderTransactions(filtered);
 }
 
-// Event listeners for auto-filtering
+
 filterType.addEventListener("change", applyFilters);
 filterDate.addEventListener("change", applyFilters);
 
-// Reset filter
 resetFilterBtn.addEventListener("click", () => {
   filterType.value = "all";
   filterDate.value = "";
   applyFilters();
 });
 
-// Initial render
 applyFilters();

@@ -1,4 +1,4 @@
-/* Reset */
+
 * {
   margin: 0;
   padding: 0;
@@ -32,8 +32,6 @@ header h1 {
   font-size: 1.8rem;
   color: #333;
 }
-
-/* Form */
 .form-section form {
   display: flex;
   flex-direction: column;
@@ -71,12 +69,17 @@ button {
   font-weight: bold;
   transition: background 0.3s;
 }
+form button[type="submit"] {
+  display: block;
+  width: 50%;          
+  margin: 10px auto;   
+  
+}
+
 
 button:hover {
   background: #0056b1;
 }
-
-/* Expense List */
 .list-section h2 {
   margin-bottom: 10px;
   color: #333;
@@ -170,7 +173,6 @@ button:hover {
   padding: 6px;
 }
 
-/* Filters */
 .filter-section {
   background: #f8f9fa;
   padding: 15px;
