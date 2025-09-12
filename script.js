@@ -25,7 +25,9 @@ function renderTransactions(data = transactions) {
     const sign = tr.type === "income" ? "+" : "-";
 
     li.innerHTML = `
-      <span>${tr.date} - ${tr.description} : <span class="amount">${sign}$${tr.amount}</span></span>
+      <span>${tr.date} - ${tr.description} : 
+        <span class="amount">${sign}$${tr.amount}</span>
+      </span>
       <div class="actions">
         <button class="edit" onclick="editTransaction(${index})">Edit</button>
         <button class="delete" onclick="deleteTransaction(${index})">Delete</button>
@@ -37,9 +39,9 @@ function renderTransactions(data = transactions) {
     else expense += tr.amount;
   });
 
-  totalIncome.textContent = income;
-  totalExpense.textContent = expense;
-  totalBalance.textContent = income - expense;
+  totalIncome.value = `+$${income}`;
+  totalExpense.value = `-$${expense}`;
+  totalBalance.value = `$${income - expense}`;
 
   localStorage.setItem("transactions", JSON.stringify(transactions));
 }

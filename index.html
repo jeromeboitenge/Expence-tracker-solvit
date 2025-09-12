@@ -11,8 +11,6 @@
       <header>
         <h1>Expense Tracker</h1>
       </header>
-
-      <!-- Expense Form -->
       <section class="form-section">
         <form id="expense-form">
           <div class="form-group">
@@ -42,7 +40,7 @@
         </form>
       </section>
 
-      <!-- Filters -->
+      //filter
       <section class="filter-section">
         <h2>Filter Transactions</h2>
         <div class="filter-group">
@@ -68,9 +66,18 @@
 
       <!-- Totals -->
       <footer class="total-section">
-        <h3>Total Balance: <span id="total-balance">0</span></h3>
-        <h4>Total Income: <span id="total-income">0</span></h4>
-        <h4>Total Expenses: <span id="total-expense">0</span></h4>
+        <div class="total-item">
+          <label for="total-balance">Balance:</label>
+          <input type="text" id="total-balance" readonly />
+        </div>
+        <div class="total-item">
+          <label for="total-income">Income:</label>
+          <input type="text" id="total-income" readonly />
+        </div>
+        <div class="total-item">
+          <label for="total-expense">Expense:</label>
+          <input type="text" id="total-expense" readonly />
+        </div>
       </footer>
     </main>
 
